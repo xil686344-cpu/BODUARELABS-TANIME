@@ -39,7 +39,7 @@ final class SubtitleBurner {
             instruction.layerInstructions = [layerInstruction]
             composition.instructions = [instruction]
 
-            // Overlay: box semitrasparente + testo centrato in basso.
+            // Overlay: due livelli — protagonista in alto, brusio in basso.
             let overlay = CALayer()
             overlay.frame = CGRect(origin: .zero, size: renderSize)
             let boxH = renderSize.height * 0.16
@@ -49,8 +49,7 @@ final class SubtitleBurner {
             textLayer.alignmentMode = .center
             textLayer.isWrapped = true
             textLayer.truncationMode = .end
-            let fontSize = max(14, renderSize.height * 0.045)
-            textLayer.fontSize = fontSize
+            textLayer.fontSize = max(12, renderSize.height * 0.04)
             if let font = CGFont("Helvetica-Bold" as CFString) {
                 textLayer.font = font
             }
@@ -59,26 +58,46 @@ final class SubtitleBurner {
             textLayer.shadowRadius = 3
             textLayer.contentsScale = 2.0
 
-            // Keyframe discreta: testo ai timestamp, vuoto fuori.
-            var values: [NSString] = ["", ""]
-            var times: [NSNumber] = [0, 0]
-            for seg in track.segments {
-                values.append(seg.text as NSString)
-                times.append(NSNumber(value: seg.start / durSec))
-                values.append("")
-                times.append(NSNumber(value: min(1.0, seg.end / durSec)))
+            // Fascia alta per il protagonista (textLayer resta per il fondo).
+            let topLayer = CATextLayer()
+            topLayer.frame = CGRect(x: renderSize.width * 0.06, y: renderSize.height * 0.81,
+                                    width: renderSize.width * 0.88, height: boxH)
+            topLayer.alignmentMode = .center
+            topLayer.isWrapped = true
+            topLayer.truncationMode = .end
+            topLayer.fontSize = max(14, renderSize.height * 0.045)
+            if let topFont = CGFont("Helvetica-Bold" as CFString) {
+                topLayer.font = topFont
             }
-            values.append("")
-            times.append(1.0)
-            let anim = CAKeyframeAnimation(keyPath: "string")
-            anim.values = values
-            anim.keyTimes = times
-            anim.calculationMode = .discrete
-            anim.duration = durSec
-            anim.beginTime = AVCoreAnimationBeginTimeAtZero
-            anim.isRemovedOnCompletion = false
-            anim.fillMode = .forwards
-            textLayer.add(anim, forKey: "subs")
+            topLayer.foregroundColor = CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1)
+            topLayer.shadowOpacity = 0.9
+            topLayer.shadowRadius = 3
+            topLayer.contentsScale = 2.0
+
+            // Keyframe discreta per ruolo: testo ai timestamp, vuoto fuori.
+            func animate(_ layer: CATextLayer, role: SubtitleRole) {
+                var values: [NSString] = ["", ""]
+                var times: [NSNumber] = [0, 0]
+                for seg in track.segments where seg.role == role {
+                    values.append(seg.text as NSString)
+                    times.append(NSNumber(value: seg.start / durSec))
+                    values.append("")
+                    times.append(NSNumber(value: min(1.0, seg.end / durSec)))
+                }
+                values.append("")
+                times.append(1.0)
+                let anim = CAKeyframeAnimation(keyPath: "string")
+                anim.values = values
+                anim.keyTimes = times
+                anim.calculationMode = .discrete
+                anim.duration = durSec
+                anim.beginTime = AVCoreAnimationBeginTimeAtZero
+                anim.isRemovedOnCompletion = false
+                anim.fillMode = .forwards
+                layer.add(anim, forKey: "subs")
+            }
+            animate(topLayer, role: .main)
+            animate(textLayer, role: .background)
 
             let parent = CALayer()
             parent.frame = CGRect(origin: .zero, size: renderSize)
@@ -86,6 +105,7 @@ final class SubtitleBurner {
             videoLayer.frame = CGRect(origin: .zero, size: renderSize)
             parent.addSublayer(videoLayer)
             parent.addSublayer(overlay)
+            overlay.addSublayer(topLayer)
             overlay.addSublayer(textLayer)
             composition.animationTool = AVVideoCompositionCoreAnimationTool(
                 postProcessingAsVideoLayer: videoLayer, in: parent)
