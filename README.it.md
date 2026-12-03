@@ -18,6 +18,9 @@ con timestamp sincronizzati ai segmenti del parlato originale.
 5. Rivedere e modificare sottotitoli e sincronizzazione.
 6. Esportare un file SRT e/o una copia del video con sottotitoli impressi.
 
+_Le voci sovrapposte (flashback, brusio) si separano: protagonista in alto,
+fondo in basso — i ruoli restano modificabili._
+
 ## Privacy e limiti
 
 Il progetto è pensato per elaborazione locale. Video, audio e testi non devono
