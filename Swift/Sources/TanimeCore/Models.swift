@@ -28,18 +28,28 @@ public struct Language: Codable, Hashable {
 }
 
 /// Un sottotitolo: tempi in secondi, testo già pulito.
+/// role: protagonista (in alto) o fondo/brusio (in basso).
 public struct SubtitleSegment: Codable, Hashable {
     public let index: Int
     public let start: Double
     public let end: Double
     public let text: String
+    public let role: SubtitleRole
 
-    public init(index: Int, start: Double, end: Double, text: String) {
+    public init(index: Int, start: Double, end: Double, text: String,
+                role: SubtitleRole = .main) {
         self.index = index
         self.start = start
         self.end = end
         self.text = text
+        self.role = role
     }
+}
+
+/// Ruolo voce per le sovrapposizioni: protagonista in alto, fondo in basso.
+public enum SubtitleRole: String, Codable, Hashable {
+    case main
+    case background
 }
 
 public struct SubtitleTrack: Codable {
@@ -57,7 +67,7 @@ public struct SubtitleTrack: Codable {
             SubtitleSegment(index: $0.index,
                             start: max(0, $0.start + delta),
                             end: max(0, $0.end + delta),
-                            text: $0.text)
+                            text: $0.text, role: $0.role)
         }
         return SubtitleTrack(languageCode: languageCode, segments: segs)
     }
