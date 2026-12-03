@@ -2,6 +2,11 @@
 
 Usare subprocess.run con una lista di argomenti, non con una shell string,
 e riportare all'interfaccia gli errori di FFmpeg in modo leggibile.
+
+La pipeline passa al renderer un file .ass (layered.ass): gli stili TAnimeMain
+(protagonista, in alto) e TAnimeBg (brusio, in basso) sono già posizionati,
+quindi basta il filtro subtitles senza stili aggiuntivi. L'.srt con gli stessi
+tempi resta disponibile per l'esportazione.
 """
 
 from pathlib import Path
