@@ -18,6 +18,9 @@ mit Zeitstempeln synchron zu den gesprochenen Originalsegmenten.
 5. Untertitel und Synchronisation prüfen und bearbeiten.
 6. SRT-Datei und/oder Videokopie mit eingebrannten Untertiteln exportieren.
 
+_Überlappende Stimmen (Flashbacks, Gemurmel) werden getrennt: Protagonist
+oben, Hintergrund unten — Rollen bleiben bearbeitbar._
+
 ## Datenschutz und Grenzen
 
 Lokale Verarbeitung per Design. Video, Audio und Texte dürfen niemals an
