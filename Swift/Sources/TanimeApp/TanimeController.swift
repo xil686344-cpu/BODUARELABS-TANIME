@@ -140,10 +140,16 @@ final class TanimeController {
     }
 
     private func finishTrack(original: SubtitleTrack, translated: SubtitleTrack, detected: String) {
+        // Voci sovrapposte: protagonista in alto, brusio in basso.
+        let layered = SubtitleTrack(languageCode: translated.languageCode,
+                                    segments: SpeakerRoles.assign(translated.segments))
+        translatedTrack = layered
         progress = 1.0
         running = false
-        status = "Pronto: \(translated.segments.count) sottotitoli (\(detected)→\(translated.languageCode)). Esporta .srt o MP4."
-        onPreview?(SrtWriter.srt(translated))
+        let bg = layered.segments.filter { $0.role == .background }.count
+        let note = bg > 0 ? " (\(bg) voci di fondo in basso)" : ""
+        status = "Pronto: \(layered.segments.count) sottotitoli (\(detected)→\(layered.languageCode))\(note). Esporta .srt o MP4."
+        onPreview?(SrtWriter.srt(layered))
         onUpdate?()
     }
 
