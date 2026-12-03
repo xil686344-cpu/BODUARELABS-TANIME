@@ -18,6 +18,9 @@ de vidéos, avec horodatage synchronisé sur les segments parlés d'origine.
 5. Relire et corriger sous-titres et synchronisation.
 6. Exporter un fichier SRT et/ou une copie de la vidéo sous-titrée en dur.
 
+_Les voix superposées (flashbacks, brouhaha) sont séparées : protagoniste
+en haut, fond en bas — les rôles restent modifiables._
+
 ## Confidentialité et limites
 
 Traitement local par conception. La vidéo, l'audio et les textes ne doivent
