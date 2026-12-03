@@ -124,8 +124,7 @@ def test_run_skips_invalid_segments(tmp_path):
     assert [c[0] for c in translator.calls] == ["ok"]
 
 
-def test_run_missing_video_raises(tmp_path):
-    pipeline, _, _, _, _ = build(
+def test_run_missing_video_raises(tmp_path):    pipeline, _, _, _, _ = build(
         Transcript(detected_language="ja", segments=())
     )
 
@@ -142,3 +141,45 @@ def test_run_same_language_raises(tmp_path):
         pipeline.run(
             make_options(tmp_path, source_language="it", target_language="it")
         )
+
+
+def test_run_overlap_assigns_main_and_background(tmp_path):
+    transcript = Transcript(
+        detected_language="ja",
+        segments=(
+            SpeechSegment(start=1.0, end=4.0, text="protagonista parla"),
+            SpeechSegment(start=1.5, end=2.5, text="brusio di fondo"),
+        ),
+    )
+    pipeline, _, _, _, renderer = build(transcript)
+
+    document = pipeline.run(make_options(tmp_path))
+
+    roles = {s.original_text: s.role for s in document.subtitles}
+    assert roles == {
+        "protagonista parla": "main",
+        "brusio di fondo": "background",
+    }
+    # I tempi originali non si toccano, anche sovrapposti.
+    times = {s.original_text: (s.start, s.end) for s in document.subtitles}
+    assert times == {
+        "protagonista parla": (1.0, 4.0),
+        "brusio di fondo": (1.5, 2.5),
+    }
+    # Il burn-in usa l'ASS stratificato, non l'SRT piatto.
+    assert renderer.calls[0]["subtitle_path"].name == "layered.ass"
+
+
+def test_run_without_overlap_everything_is_main(tmp_path):
+    transcript = Transcript(
+        detected_language="ja",
+        segments=(
+            SpeechSegment(start=1.0, end=2.0, text="prima"),
+            SpeechSegment(start=2.0, end=3.0, text="dopo"),
+        ),
+    )
+    pipeline, _, _, _, _ = build(transcript)
+
+    document = pipeline.run(make_options(tmp_path))
+
+    assert [s.role for s in document.subtitles] == ["main", "main"]
