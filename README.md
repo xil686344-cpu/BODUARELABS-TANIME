@@ -1,34 +1,38 @@
+🇬🇧 **English** · [🇮🇹 Italiano](README.it.md) · [🇪🇸 Español](README.es.md) · [🇫🇷 Français](README.fr.md) · [🇩🇪 Deutsch](README.de.md)
+
 # TANIME
 
-App desktop local-first per generare sottotitoli tradotti da video,
-con timestamp sincronizzati ai segmenti del parlato originale.
+![TANIME demo: anime scene with translated subtitles](docs/demo-tanime-en.gif)
 
-## Flusso previsto
+Desktop app, local-first, that generates translated subtitles from video,
+with timestamps synced to the original speech segments.
 
-1. Caricare un video dal dispositivo.
-2. Rilevare la lingua parlata oppure selezionarla manualmente.
-3. Trascrivere l'audio con timestamp.
-4. Tradurre i segmenti nella lingua scelta mantenendo gli stessi tempi.
-5. Rivedere e modificare sottotitoli e sincronizzazione.
-6. Esportare un file SRT e/o una copia del video con sottotitoli impressi.
+![TANIME preview with subtitles](docs/screenshot-tanime-en.png)
 
-## Privacy e limiti
+## Planned flow
 
-Il progetto è pensato per elaborazione locale. Video, audio e testi non devono
-essere inviati a servizi cloud. I motori ASR e traduzione non sono ancora
-integrati: la struttura contiene interfacce e pipeline, non un traduttore
-funzionante.
+1. Load a video from your device.
+2. Detect the spoken language, or select it manually.
+3. Transcribe the audio with timestamps.
+4. Translate the segments keeping the same timing.
+5. Review and edit subtitles and sync.
+6. Export an SRT file and/or a copy of the video with hardcoded subtitles.
 
-Verificare licenza, dimensioni e prestazioni dei modelli prima di distribuirli.
-La qualità del riconoscimento può diminuire con musica, effetti sonori,
-dialoghi sovrapposti o audio molto compresso.
+## Privacy and limits
 
-## Dipendenze esterne
+Local processing by design. Video, audio and text must never be sent to
+cloud services. ASR and translation engines are not integrated yet: the
+tree holds interfaces and pipeline, not a working translator.
 
-FFmpeg deve essere installato e la sua licenza va verificata per la modalità
-di distribuzione scelta.
+Check model licenses, sizes and performance before distributing.
+Recognition quality can drop with music, sound effects, overlapping
+dialogue or heavily compressed audio.
 
-## Avvio sviluppo
+## External dependencies
+
+FFmpeg must be installed; check its license for your distribution mode.
+
+## Dev start
 
     python -m venv .venv
     source .venv/bin/activate
@@ -36,7 +40,13 @@ di distribuzione scelta.
     pytest
     tanime
 
-## Prima piattaforma
+## First platform
 
-Priorità iniziale: macOS Intel. Misurare tempi, RAM e qualità con video di
-durate diverse prima di dichiarare il supporto completo.
+Initial priority: Intel macOS. Measure time, RAM and quality on videos of
+different lengths before declaring full support.
+
+## License
+
+MIT — see `LICENSE`.
+
+<p align="center">BoduareLabs ©</p>
