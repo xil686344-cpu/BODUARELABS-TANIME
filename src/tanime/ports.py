@@ -40,3 +40,16 @@ class VideoRenderer(Protocol):
     ) -> None:
         """Crea una copia del video con sottotitoli impressi."""
         ...
+
+
+class SpeakerResolver(Protocol):
+    def resolve(
+        self,
+        segments: tuple[SpeechSegment, ...],
+    ) -> tuple[str, ...]:
+        """Assegna un ruolo a ogni segmento: "main" o "background".
+
+        Motori futuri (diarizzazione reale) implementano questo protocollo;
+        il default è l'euristica di continuità in tanime.roles.
+        """
+        ...
