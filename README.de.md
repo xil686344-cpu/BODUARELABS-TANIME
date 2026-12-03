@@ -56,6 +56,15 @@ verschiedener Längen messen, bevor voller Support erklärt wird.
   echte Zeitstempel via whisper.cpp, MP4-Burn-in, `.srt`-Export.
   Bauen mit `Swift/Build/crea-app-tanime.sh`, CI in `.github/workflows/swift.yml`.
 
+## Monterey auf Mac Pro 2013 (Trashcan): TIPPS und WORKAROUNDS
+
+Gedacht für diesen Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — 6-Kern-Xeon, 64 GB RAM, doppelte AMD FirePro D500 — mit macOS Monterey (12.x)**, dem letzten offiziellen macOS für dieses Gerät. Catalina wird weiterhin unterstützt: unten zusätzliche Hinweise für Monterey.
+
+- **Xcode auf Monterey**: Das neueste installierbare Xcode ist **14.2** (14.3 braucht Ventura). Baut Intel-nativ: Skripte in `Build/` und `scripts/` laufen unverändert.
+- **Erster Start**: Rechtsklick auf die App → Öffnen; dann **Mikrofon** und **Bedienungshilfen** in Systemeinstellungen → Datenschutz & Sicherheit erlauben.
+- **CPU, nicht GPU**: Whisper und lokale Engines laufen auf der 6-Kern-CPU — `tiny/base` fast Echtzeit, größere langsamer, aber mit 64 GB OK.
+- **WORKAROUND Engines**: Python-Variante (`python -m venv .venv`, PySide6 + Intel-FFmpeg via `brew install ffmpeg`) und **Swift/**-Variante 10.15+, die auch mit Xcode 14.2 baut (`Swift/Build/crea-app-tanime.sh`).
+
 ## Lizenz
 
 MIT — siehe `LICENSE`.
