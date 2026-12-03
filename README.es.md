@@ -46,6 +46,13 @@ FFmpeg debe estar instalado; verificar su licencia según el modo de distribuci�
 Prioridad inicial: macOS Intel. Medir tiempos, RAM y calidad con vídeos de
 distinta duración antes de declarar el soporte completo.
 
+## Variantes
+
+- **Python** (esta carpeta, root): base de escritorio local-first, PySide6 + FFmpeg.
+- **Swift** (`Swift/`): app nativa macOS 10.15+ (AppKit, Swift 5.3, Xcode 12.4),
+  marcas de tiempo reales vía whisper.cpp, burn-in MP4, exportación `.srt`.
+  Compilar con `Swift/Build/crea-app-tanime.sh`, CI en `.github/workflows/swift.yml`.
+
 ## Licencia
 
 MIT — ver `LICENSE`.
