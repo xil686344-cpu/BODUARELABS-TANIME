@@ -17,11 +17,15 @@ class Transcript:
 
 @dataclass(frozen=True)
 class Subtitle:
-    """Traduzione associata al timestamp del segmento originale."""
+    """Traduzione associata al timestamp del segmento originale.
+
+    role: "main" = protagonista (in alto), "background" = brusio (in basso).
+    """
     start: float
     end: float
     original_text: str
     translated_text: str
+    role: str = "main"
 
 
 @dataclass(frozen=True)
