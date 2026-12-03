@@ -54,6 +54,13 @@ Build/crea-app-tanime.sh         compila + impacchetta la .app
 docs/PIPELINE.md                 pipeline, flag whisper, burn-in, licenze
 ```
 
+## Voci sovrapposte
+
+Quando due voci parlano insieme (flashback, scene affollate, brusio registrato
+da una sola fonte), i segmenti con tempi sovrapposti si separano: il
+protagonista va in alto, il fondo in basso. I ruoli automatici vanno sempre
+rivisti a mano prima dell'export.
+
 ## Licenza
 
 MIT — vedi `../LICENSE`.
