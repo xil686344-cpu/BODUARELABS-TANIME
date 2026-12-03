@@ -18,6 +18,9 @@ de vídeos, con marcas de tiempo sincronizadas con los segmentos hablados.
 5. Revisar y editar subtítulos y sincronización.
 6. Exportar un archivo SRT y/o una copia del vídeo con subtítulos incrustados.
 
+_Las voces superpuestas (flashbacks, murmullos) se separan: protagonista
+arriba, fondo abajo — los roles siguen siendo editables._
+
 ## Privacidad y límites
 
 Procesamiento local por diseño. El vídeo, el audio y los textos nunca deben
