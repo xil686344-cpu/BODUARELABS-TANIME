@@ -42,4 +42,38 @@ final class SrtTests: XCTestCase {
         let back = moved.shifted(by: -20.0)
         XCTAssertEqual(back.segments[0].start, 0, accuracy: 0.0001)
     }
+
+    func testOverlapAssignsMainAndBackground() {
+        let segs = [
+            SubtitleSegment(index: 1, start: 1.0, end: 4.0, text: "Protagonista"),
+            SubtitleSegment(index: 2, start: 1.5, end: 2.5, text: "Brusio")
+        ]
+        let out = SpeakerRoles.assign(segs)
+        XCTAssertEqual(out[0].role, .main)
+        XCTAssertEqual(out[1].role, .background)
+        // I tempi originali non si toccano.
+        XCTAssertEqual(out[0].start, 1.0, accuracy: 0.0001)
+        XCTAssertEqual(out[1].end, 2.5, accuracy: 0.0001)
+    }
+
+    func testNoOverlapAllMain() {
+        let segs = [
+            SubtitleSegment(index: 1, start: 1.0, end: 2.0, text: "Prima"),
+            SubtitleSegment(index: 2, start: 2.0, end: 3.0, text: "Dopo")
+        ]
+        let out = SpeakerRoles.assign(segs)
+        XCTAssertTrue(out.allSatisfy { $0.role == .main })
+    }
+
+    func testAssUsesTopAndBottom() {
+        let track = SubtitleTrack(languageCode: "it", segments: [
+            SubtitleSegment(index: 1, start: 1.0, end: 4.0, text: "Protagonista.", role: .main),
+            SubtitleSegment(index: 2, start: 1.5, end: 2.5, text: "(Brusio.)", role: .background)
+        ])
+        let out = SrtWriter.ass(track)
+        XCTAssertTrue(out.contains(",8,20,20,30,1"))
+        XCTAssertTrue(out.contains(",2,20,20,30,1"))
+        XCTAssertTrue(out.contains("Dialogue: 1,0:00:01.00,0:00:04.00,TAnimeMain,"))
+        XCTAssertTrue(out.contains("Dialogue: 0,0:00:01.50,0:00:02.50,TAnimeBg,"))
+    }
 }
