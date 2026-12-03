@@ -18,6 +18,9 @@ with timestamps synced to the original speech segments.
 5. Review and edit subtitles and sync.
 6. Export an SRT file and/or a copy of the video with hardcoded subtitles.
 
+_Overlapping voices (flashbacks, crowd murmur) are layered: protagonist on top,
+background chatter below — roles remain editable._
+
 ## Privacy and limits
 
 Local processing by design. Video, audio and text must never be sent to
