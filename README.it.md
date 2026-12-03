@@ -47,6 +47,13 @@ di distribuzione scelta.
 Priorità iniziale: macOS Intel. Misurare tempi, RAM e qualità con video di
 durate diverse prima di dichiarare il supporto completo.
 
+## Varianti
+
+- **Python** (questa cartella, root): base desktop local-first, PySide6 + FFmpeg.
+- **Swift** (`Swift/`): app nativa macOS 10.15+ (AppKit, Swift 5.3, Xcode 12.4),
+  timestamp reali di trascrizione via whisper.cpp, burn-in MP4, export `.srt`.
+  Compila con `Swift/Build/crea-app-tanime.sh`, CI in `.github/workflows/swift.yml`.
+
 ## Licenza
 
 MIT — vedi `LICENSE`.
