@@ -46,6 +46,13 @@ FFmpeg muss installiert sein; Lizenz je nach Vertriebsart prüfen.
 Erste Priorität: Intel-macOS. Zeiten, RAM und Qualität an Videos
 verschiedener Längen messen, bevor voller Support erklärt wird.
 
+## Varianten
+
+- **Python** (dieser Ordner, root): Local-first-Desktop-Basis, PySide6 + FFmpeg.
+- **Swift** (`Swift/`): native macOS-10.15+-App (AppKit, Swift 5.3, Xcode 12.4),
+  echte Zeitstempel via whisper.cpp, MP4-Burn-in, `.srt`-Export.
+  Bauen mit `Swift/Build/crea-app-tanime.sh`, CI in `.github/workflows/swift.yml`.
+
 ## Lizenz
 
 MIT — siehe `LICENSE`.
