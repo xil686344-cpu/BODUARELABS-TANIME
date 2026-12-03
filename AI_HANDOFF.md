@@ -12,6 +12,9 @@ Costruisci un'app desktop per creare sottotitoli tradotti da video locali.
 - Consentire revisione e modifica di testo e tempi prima dell'esportazione.
 - Esportare un file SRT e un video con sottotitoli hardcoded.
 - Conservare l'audio originale nel video esportato.
+- Voci sovrapposte (flashback, scene affollate, brusio da una sola fonte):
+  separare protagonista in alto e fondo in basso; i ruoli automatici vanno
+  sempre rivisti a mano prima dell'export.
 - Prima piattaforma: macOS Intel.
 - Preferire modelli e trattamento locali; non caricare media o trascrizioni
   su servizi remoti.
@@ -25,6 +28,8 @@ Costruisci un'app desktop per creare sottotitoli tradotti da video locali.
 - Gestione di righe lunghe e segmenti brevi.
 - Anteprima con possibilità di correggere la traduzione e il timestamp.
 - Più avanti: sottotitoli bilingui e traduzione coerente tra episodi.
+- Diarizzazione reale (es. whisperx/pyannote) quando modelli e licenze lo
+  permettono; finché manca, euristica di continuità + revisione manuale.
 
 ## Priorità di implementazione
 
